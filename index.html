@@ -20,7 +20,7 @@ main,footer{max-width:960px;margin:0 auto;padding:0 18px}
 .devtitle{font-size:clamp(24px,6vw,34px);margin-top:6px}
 .devtitle::after,footer h4::after{content:"";display:block;width:52px;height:3px;margin:8px auto 0;background:linear-gradient(90deg,var(--cyan),var(--pink))}
 #search{margin-top:18px}
-.nick img{position:absolute;right:calc(100% + 10px);top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;border:2px solid var(--cyan);text-shadow:none;animation:pop .7s 3s cubic-bezier(.3,1.6,.5,1) both}
+.nick img{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--cyan);text-shadow:none;animation:pop .7s .3s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes pop{from{opacity:0;transform:scale(0) rotate(-180deg)}to{opacity:1;transform:none}}
 @keyframes up{from{opacity:0;transform:translateY(28px) scale(.95)}to{opacity:1;transform:none}}
 @keyframes slide{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
@@ -85,11 +85,13 @@ dialog#odin .btn{display:block;text-align:center}
 @keyframes splash{0%,62%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
 .bar{position:fixed;top:0;left:0;right:0;height:74px;z-index:7;background:#0a0f24e6;border-bottom:1px solid var(--line);animation:fade 3.2s ease both}
 @keyframes fade{0%,65%{opacity:0}100%{opacity:1}}
-.nick{position:fixed;z-index:9;left:50%;top:37px;transform:translate(-50%,-50%);font:800 clamp(24px,7vw,36px)/1.2 Unbounded,system-ui,sans-serif;white-space:nowrap;text-decoration:none;color:var(--text);text-shadow:-2px 0 var(--cyan),2px 0 var(--pink);animation:rise 3.2s cubic-bezier(.7,0,.2,1) both}
+.nick{display:flex;align-items:center;justify-content:center;gap:10px;--zoom:1.55;--mid:50vh;position:fixed;z-index:9;left:0;right:0;top:37px;transform:translateY(-50%);font:800 clamp(24px,7vw,36px)/1.2 Unbounded,system-ui,sans-serif;white-space:nowrap;text-decoration:none;color:var(--text);text-shadow:-2px 0 var(--cyan),2px 0 var(--pink);animation:rise 3.2s cubic-bezier(.7,0,.2,1) both}
 @keyframes rise{
-0%{opacity:0;transform:translate(-50%,calc(50vh - 37px - 50%)) scale(.6)}
-22%,58%{opacity:1;transform:translate(-50%,calc(50vh - 37px - 50%)) scale(1.55)}
-100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+0%{opacity:0;transform:translateY(calc(var(--mid) - 37px - 50%)) scale(.6)}
+22%,58%{opacity:1;transform:translateY(calc(var(--mid) - 37px - 50%)) scale(var(--zoom))}
+100%{opacity:1;transform:translateY(-50%) scale(1)}}
+@supports (height:100dvh){.nick{--mid:50dvh}}
+@media (max-width:600px){.nick{--zoom:1.2;font-size:clamp(20px,7vw,30px)}.nick img{width:38px;height:38px}}
 </style>
 <div class="bg" aria-hidden="true"><i></i><i></i></div>
 <div class="splash" aria-hidden="true"></div>
@@ -225,7 +227,7 @@ dialog#win h2{color:var(--text);font-size:18px;margin:0}
 <p>I am not responsible for any damage to your device, lost data or voided warranty. Everything you do here is <strong>at your own risk</strong>.</p>
 <form method="dialog"><button class="btn">I understand</button></form>
 </dialog>
-<script src="devices.js"></script>
+<script src="devices.js?v=3"></script>
 <script>
 const $=id=>document.getElementById(id);
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
@@ -258,7 +260,7 @@ function route(){
   $('dnote').textContent=current.note||'';$('dnote').hidden=!current.note;
   $('kDl').textContent=current.download||'Check your device thread.';
   $('kRc').textContent=current.recovery||'Check your device thread.';
-  const count=(l,w)=>(l||[]).length+' '+w+((l||[]).length===1?'':'s');
+  const count=(l,w)=>(l||[]).length?l.length+' '+w+(l.length===1?'':'s'):'Coming soon';
   $('nRoms').textContent=count(current.roms,'ROM');
   $('nTwrp').textContent=count(current.twrp,'file');
   window.scrollTo(0,0);
@@ -274,7 +276,7 @@ function show(key,title){
     if(r.video){const v=el('a','','▶ Watch video');v.href=r.video;v.target='_blank';v.rel='noopener';c.append(v)}
     items.append(c);
   });
-  if(!items.querySelector('.rom'))items.append(el('p','','Nothing here yet.'));
+  if(!items.querySelector('.rom'))items.append(el('p','','Coming soon.'));
   win.showModal();
 }
 $('bRoms').addEventListener('click',()=>show('roms','ROMs'));
