@@ -271,6 +271,7 @@ function show(key,title){
     const c=el('article','rom'),a=el('a','',r.button||'Open');
     a.href=r.link;a.target='_blank';a.rel='noopener';
     c.append(el('span','tag '+(r.type||'ok'),r.tag),el('h4','',r.name),el('p','',r.note),a);
+    if(r.video){const v=el('a','','▶ Watch video');v.href=r.video;v.target='_blank';v.rel='noopener';c.append(v)}
     items.append(c);
   });
   if(!items.querySelector('.rom'))items.append(el('p','','Nothing here yet.'));
