@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Techpaper Custom ROM</title>
+<meta name="claude:search" content="Techpaper custom ROM list for older Samsung Galaxy devices. Search for your device, open ROM and recovery links, and read the flashing warning. Dark design with an animated intro.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0f24;--card:#121a38;--line:#2a3561;--text:#eef1ff;--muted:#a6afd6;--cyan:#4be3f0;--pink:#ff5c8a;--amber:#ffc45c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--text);font:400 16px/1.6 Manrope,system-ui,sans-serif;overflow-x:hidden}
+a{color:var(--cyan)}a:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.3;text-wrap:balance}
+main,footer{max-width:960px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<style>
+.devtitle{font-size:clamp(24px,6vw,34px);margin-top:6px}
+.devtitle::after,footer h4::after{content:"";display:block;width:52px;height:3px;margin:8px auto 0;background:linear-gradient(90deg,var(--cyan),var(--pink))}
+#search{margin-top:18px}
+.nick img{position:absolute;right:calc(100% + 10px);top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;border:2px solid var(--cyan);text-shadow:none;animation:pop .7s 3s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{opacity:0;transform:scale(0) rotate(-180deg)}to{opacity:1;transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(28px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes slide{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+@keyframes zoom{from{opacity:0;transform:scale(.75) translateY(40px)}to{opacity:1;transform:none}}
+.grid .tile{animation:up .5s both;transition:transform .2s,border-color .2s,box-shadow .2s}
+.tile:hover{transform:translateY(-4px);box-shadow:0 10px 30px #4be3f033}
+.tile:active{transform:scale(.95)}
+.grid .tile:nth-child(2){animation-delay:.08s}.grid .tile:nth-child(3){animation-delay:.16s}.grid .tile:nth-child(4){animation-delay:.24s}.grid .tile:nth-child(n+5){animation-delay:.32s}
+.grid .tile{animation-fill-mode:backwards}
+#device h3,#device .models{animation:slide .4s backwards}
+#device .models{animation-delay:.08s}
+.pick .tile{animation:zoom .5s .15s cubic-bezier(.3,1.5,.5,1) backwards;transition:transform .2s,box-shadow .2s}
+.pick .tile+.tile{animation-delay:.27s}
+dialog[open]{animation:zoom .35s cubic-bezier(.3,1.4,.5,1)}
+.rom{animation:up .4s backwards}.rom:nth-child(2){animation-delay:.08s}.rom:nth-child(3){animation-delay:.16s}.rom:nth-child(n+4){animation-delay:.24s}
+#about{max-width:62ch;margin:0 auto;text-align:center}
+#about,#device{padding-top:76px}
+#about>*{animation:up .5s backwards}
+#about p{margin-top:14px}#about h3{font-size:clamp(22px,5vw,30px)}
+#about .back{display:table;margin:26px 0 14px}
+.avatar{border-radius:50%;border:3px solid var(--cyan);display:block;margin:0 auto 16px}
+.lead{font-weight:800;font-size:20px;color:var(--cyan)}
+.slogan{font-weight:800;color:var(--amber)}
+footer{max-width:none;margin-top:64px;border-top:1px solid var(--line);background:#0a0f24e6}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:28px;max-width:960px;margin:0 auto;text-align:center}
+.cols nav{display:flex;flex-direction:column;gap:8px;margin:0;justify-content:flex-start}
+.cols nav a{border:0;background:none;padding:2px;border-radius:0;font-size:15px;font-weight:400;color:var(--muted);text-decoration:none}
+.cols nav a::before{content:"› ";color:var(--cyan);font-weight:800}
+.cols nav a:hover{color:var(--text)}
+footer h4{font:800 16px Unbounded,system-ui,sans-serif;color:var(--text);margin-bottom:6px}
+.copy{border-top:1px solid var(--line);max-width:960px;margin:28px auto 0;padding-top:20px}
+.cols nav button{background:none;border:0;padding:2px;font:400 15px Manrope,system-ui,sans-serif;color:var(--muted);cursor:pointer}
+.cols nav button::before{content:"› ";color:var(--cyan);font-weight:800}
+.cols nav button:hover{color:var(--text)}
+dialog#odin{width:min(520px,calc(100vw - 24px));max-width:none;max-height:85vh;border-color:var(--cyan);text-align:left;padding:20px}
+dialog#odin h2{color:var(--text);margin:0}
+dialog#odin p{margin-bottom:12px}
+dialog#odin ul{padding-left:20px;margin-bottom:18px}
+dialog#odin .tip{border-left:4px solid var(--amber);background:#2a1f0c;padding:10px 14px;border-radius:0 10px 10px 0}
+dialog#odin .btn{display:block;text-align:center}
+.verified a{color:var(--text)}
+.devnote{color:var(--amber);font-weight:800;margin-top:10px}
+.keys{margin:16px 0 0;max-width:none;font-size:15px}.keys p+p{margin-top:8px}
+#tutorial{max-width:65ch;margin:0 auto;padding-top:76px;animation:up .5s backwards}
+#tutorial h3{font-size:clamp(22px,5vw,30px)}#tutorial h4{font-size:16px;margin-top:26px;color:var(--cyan)}
+#tutorial p{margin-top:8px}#tutorial .warn{margin-top:26px}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--cyan);text-decoration:underline;cursor:pointer}
+#items .keys{margin:0;font-size:14px}
+</style>
+</head>
+<body>
+
+<style>
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(ellipse at 50% -10%,#1d2a63,var(--bg) 65%)}
+.bg::before{content:"";position:absolute;inset:-48px;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:48px 48px;animation:grid 9s linear infinite}
+.bg i{position:absolute;width:52vmax;height:52vmax;border-radius:50%;filter:blur(70px);opacity:.28;animation:float 16s ease-in-out infinite alternate}
+.bg i:nth-child(1){background:var(--cyan);left:-25vmax;top:15%}
+.bg i:nth-child(2){background:var(--pink);right:-28vmax;top:45%;animation-delay:-8s}
+@keyframes grid{to{transform:translate(48px,48px)}}
+@keyframes float{to{transform:translate(8vw,-12vh) scale(1.15)}}
+.splash{position:fixed;inset:0;z-index:8;background:var(--bg);opacity:0;visibility:hidden;pointer-events:none;animation:splash 3.2s ease both}
+@keyframes splash{0%,62%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+.bar{position:fixed;top:0;left:0;right:0;height:74px;z-index:7;background:#0a0f24e6;border-bottom:1px solid var(--line);animation:fade 3.2s ease both}
+@keyframes fade{0%,65%{opacity:0}100%{opacity:1}}
+.nick{position:fixed;z-index:9;left:50%;top:37px;transform:translate(-50%,-50%);font:800 clamp(24px,7vw,36px)/1.2 Unbounded,system-ui,sans-serif;white-space:nowrap;text-decoration:none;color:var(--text);text-shadow:-2px 0 var(--cyan),2px 0 var(--pink);animation:rise 3.2s cubic-bezier(.7,0,.2,1) both}
+@keyframes rise{
+0%{opacity:0;transform:translate(-50%,calc(50vh - 37px - 50%)) scale(.6)}
+22%,58%{opacity:1;transform:translate(-50%,calc(50vh - 37px - 50%)) scale(1.55)}
+100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+</style>
+<div class="bg" aria-hidden="true"><i></i><i></i></div>
+<div class="splash" aria-hidden="true"></div>
+<div class="bar" aria-hidden="true"></div>
+<a class="nick" href="#top"><img src="icon.jpg" alt="" width="44" height="44">Techpaper</a>
+
+<style>
+.hero{text-align:center;padding:112px 0 8px}
+.warn{border:2px solid var(--amber);background:#2a1f0c;color:var(--text);border-radius:14px;padding:14px 18px;max-width:620px;margin:0 auto}
+.warn strong{color:var(--amber)}
+.verified{margin:14px auto 20px;font-weight:800;color:var(--cyan)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.btn{display:inline-block;padding:11px 30px;border-radius:999px;background:var(--pink);color:#14040a;font-weight:800;text-decoration:none;border:0;font-size:16px;font-family:inherit;cursor:pointer}
+.btn.yt{background:#ff4e45}
+#search{display:block;width:100%;max-width:520px;margin:28px auto 0;padding:13px 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font:600 16px Manrope,system-ui,sans-serif}
+#search:focus{outline:3px solid var(--cyan);outline-offset:2px}
+#empty{text-align:center;color:var(--muted);margin-top:32px}
+dialog{margin:auto;max-width:min(440px,calc(100vw - 32px));background:var(--card);color:var(--text);border:2px solid var(--amber);border-radius:18px;padding:26px;text-align:center}
+dialog::backdrop{background:#050814d9}
+dialog h2{color:var(--amber);font-size:22px;margin-bottom:12px}
+dialog p{margin-bottom:20px}
+</style>
+<main id="top">
+<section class="hero">
+<p class="warn" role="note"><strong>⚠ WARNING:</strong> Flash at your own risk. Only install a ROM on the exact device it was made for.</p>
+<p class="verified">I haven't tested some of the ROMs. The ones I have tested also have videos on <a href="https://www.tiktok.com/@techpapertt" target="_blank" rel="noopener">TikTok</a>.</p>
+<h2 class="devtitle">Devices</h2>
+<input type="search" id="search" placeholder="Search device or model" aria-label="Search devices">
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:28px}
+.tile{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;color:var(--text);font:400 14.5px/1.5 Manrope,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.tile:hover,.tile:focus-visible{border-color:var(--cyan);outline:none}
+.tile b{font:500 17px/1.4 Unbounded,system-ui,sans-serif}
+.tile span{color:var(--muted)}
+.back{display:inline-block;margin:26px 0 14px;font-weight:800}
+#device h3{font-size:clamp(20px,4.5vw,28px)}
+.models{color:var(--muted);margin-top:4px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.pick .tile{align-items:center;text-align:center;padding:30px 10px}
+.pick b{font-size:24px}
+dialog#win{width:min(560px,calc(100vw - 24px));max-width:none;max-height:85vh;border-color:var(--cyan);text-align:left;padding:18px}
+dialog#win h2{color:var(--text);font-size:18px;margin:0}
+.winhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.close{white-space:nowrap;background:none;border:1px solid var(--line);border-radius:999px;color:var(--text);font:800 14px Manrope,system-ui,sans-serif;padding:6px 14px;cursor:pointer}
+.rom{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.rom h4{font-size:16px}.rom p{color:var(--muted);font-size:14.5px;margin:0}
+.tag{align-self:flex-start;font-size:12.5px;font-weight:800;padding:2px 10px;border-radius:6px;border:1px solid currentColor}
+.ok{color:var(--cyan)}.test{color:var(--amber)}.old{color:var(--muted)}
+.rom a{font-weight:800}
+</style>
+<div id="home"><div id="list" class="grid"></div>
+<p id="empty" hidden>No device found.</p></div>
+<div id="about" hidden>
+<a class="back" href="#top">← Home</a>
+<img class="avatar" src="icon.jpg" alt="Techpaper icon: phones on a wooden table" width="140" height="140">
+<h3>About Techpaper</h3>
+<p class="lead">Welcome to our Community!</p>
+<p>I'm into tech and I want to build a community of people who are interested in technology.</p>
+<p>My focus is custom ROMs: bringing old, long-unsupported devices back to life so they can be used again.</p>
+<p>I'm not the developer of these ROMs. I only add links to make them easier to find, because even the old ROMs are good, just hard to track down.</p>
+<p class="slogan">Revive your old Samsung device before it's too late!</p>
+<p>Every device has its charm. New devices will be added here, I just don't have many to test right now.</p>
+<p>A good tablet doesn't belong in a drawer. It can still be a reader, a media player or a notepad.</p>
+<p>If you want to support me and join this community, start following me on <a href="https://www.tiktok.com/@techpapertt" target="_blank" rel="noopener">TikTok</a> and <a href="https://www.youtube.com/@TechpaperYT" target="_blank" rel="noopener">YouTube</a>. That helps me the most, and hopefully we'll bring your old device back to life.</p>
+</div>
+<div id="tutorial" hidden>
+<a class="back" href="#top">← Home</a>
+<h3>Tutorial</h3>
+<p>A short guide to putting a custom ROM on your Samsung. Read your ROM's thread too, because some devices need extra steps.</p>
+<h4>1. Get ready</h4>
+<p>Check your exact model in Settings → About device. Back up your files and charge the battery to at least 50%.</p>
+<h4>2. Unlock</h4>
+<p>Tap Build number 7 times to open Developer options. Turn on <b>OEM unlocking</b> (if you see it) and <b>USB debugging</b>. Some newer phones, such as the A20e, also need the bootloader unlocked, which erases all data.</p>
+<h4>3. Install the PC tools</h4>
+<p>Install the <a href="https://developer.samsung.com/android-usb-driver" target="_blank" rel="noopener">Samsung USB drivers</a> and download <button type="button" class="linkbtn" id="tOdin">Odin3</button>.</p>
+<h4>4. Download TWRP and a ROM</h4>
+<p>Pick your device on the <a href="#top">home page</a>, then open <b>TWRP</b> and <b>ROMs</b>. For Odin you need the TWRP file ending in <b>.tar</b>.</p>
+<h4>5. Enter Download Mode</h4>
+<p>Every device has a different button combination. You will always find it on your device page, above ROMs and TWRP.</p>
+<h4>6. Flash TWRP</h4>
+<p>Connect the device to the PC. In Odin, click <b>AP</b>, choose the TWRP file, turn off <b>Auto Reboot</b> in Options and press <b>Start</b>. Wait for <b>PASS</b>.</p>
+<h4>7. Boot into TWRP</h4>
+<p>Leave Download Mode and go straight into Recovery Mode with your device's buttons. If Android starts first, it can replace TWRP.</p>
+<h4>8. Install the ROM</h4>
+<p>In TWRP, make a backup, then use <b>Wipe → Format Data</b> (this erases internal storage). Copy the ROM to an SD card or to the device, tap <b>Install</b>, choose it and swipe. Reboot. The first start can take several minutes.</p>
+<h4>Optional extras</h4>
+<p>Google apps: <a href="https://nikgapps.com/" target="_blank" rel="noopener">NikGapps</a>. Root: <a href="https://github.com/topjohnwu/Magisk/releases" target="_blank" rel="noopener">Magisk</a>.</p>
+<p class="warn">Everything you do is at your own risk.</p>
+</div>
+<div id="device" hidden>
+<a class="back" href="#top">← All devices</a>
+<h3 id="dname"></h3><p class="models" id="dmodels"></p>
+<p class="devnote" id="dnote"></p>
+<div class="warn keys" role="note"><p><strong>⚠ Download Mode:</strong> <span id="kDl"></span></p><p><strong>⚠ Recovery Mode:</strong> <span id="kRc"></span></p></div>
+<div class="pick">
+<button class="tile" id="bRoms"><b>ROMs</b><span id="nRoms"></span></button>
+<button class="tile" id="bTwrp"><b>TWRP</b><span id="nTwrp"></span></button>
+</div>
+</div>
+
+<style>footer{padding-top:48px;padding-bottom:32px;color:var(--muted);font-size:14px;text-align:center}</style>
+</main>
+<footer>
+<div class="cols">
+<nav aria-label="Explore"><h4>Explore</h4><a href="#top">Home</a><a href="#tutorial">Tutorial</a><a href="#about">About Techpaper</a></nav>
+<nav aria-label="Tools"><h4>Tools</h4><button type="button" id="bOdin">Odin3</button><a href="https://developer.samsung.com/android-usb-driver" target="_blank" rel="noopener">Samsung Drivers</a></nav>
+<nav aria-label="Platforms"><h4>Platforms</h4><a href="https://www.tiktok.com/@techpapertt" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@TechpaperYT" target="_blank" rel="noopener">YouTube</a></nav>
+</div>
+<p class="copy">© 2026 Techpaper<br>ROMs belong to their authors. This site only links to them.</p>
+</footer>
+<dialog id="win" aria-labelledby="winTitle">
+<div class="winhead"><h2 id="winTitle"></h2><form method="dialog"><button class="close">Close ✕</button></form></div>
+<div id="items"></div>
+</dialog>
+<dialog id="odin" aria-labelledby="odinTitle">
+<div class="winhead"><h2 id="odinTitle">Odin3</h2><form method="dialog"><button class="close">Close ✕</button></form></div>
+<p>Odin is a Windows tool for flashing Samsung phones and tablets while they are in Download Mode. You can use it to install stock firmware or a custom recovery such as TWRP.</p>
+<p>There are different versions of Odin. I like to use older versions for older devices, but in practice it usually doesn't matter much.</p>
+<p class="tip"><strong>Tip:</strong> if you can't install the stock ROM with Odin <strong>3.14.4</strong>, try version <strong>3.07</strong>.</p>
+<p>Before you flash:</p>
+<ul>
+<li>Install the Samsung USB drivers on your PC.</li>
+<li>Use firmware made for your exact model.</li>
+<li>Use a good USB cable and do not unplug it while flashing.</li>
+<li>Back up your data and make sure the battery is charged.</li>
+</ul>
+<a class="btn" href="https://drive.google.com/file/d/1GGWZc4s_BGfdCue9WZzHDKRd3Kq4ux8-/view?usp=drive_link" target="_blank" rel="noopener">Download</a>
+</dialog>
+<dialog id="risk" aria-labelledby="riskTitle">
+<h2 id="riskTitle">⚠ Warning</h2>
+<p>I am not responsible for any damage to your device, lost data or voided warranty. Everything you do here is <strong>at your own risk</strong>.</p>
+<form method="dialog"><button class="btn">I understand</button></form>
+</dialog>
+<script src="devices.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
+const slug=n=>'d-'+n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const devices=window.DEVICES||[],search=$('search'),empty=$('empty'),win=$('win');
+const cards=devices.map(d=>{
+  const a=el('a','tile');a.href='#'+slug(d.name);
+  a.append(el('b','',d.name),el('span','',d.models));
+  $('list').append(a);
+  const all=[...(d.roms||[]),...(d.twrp||[])];
+  return {a,text:[d.name,d.models,...all.map(r=>r.name+' '+r.tag)].join(' ').toLowerCase()};
+});
+if(!window.DEVICES){empty.textContent='The device list could not load. Check devices.js for a missing quote or comma.';empty.hidden=false}
+search.addEventListener('input',()=>{
+  if(location.hash.startsWith('#d-')||location.hash==='#about'||location.hash==='#tutorial')location.hash='top';
+  const words=search.value.toLowerCase().split(/\s+/).filter(Boolean);
+  let n=0;
+  cards.forEach(c=>{const hit=words.every(w=>c.text.includes(w));c.a.hidden=!hit;c.a.style.display=hit?'':'none';if(hit)n++});
+  if(window.DEVICES)empty.hidden=n>0;
+});
+let current;
+function route(){
+  current=devices.find(d=>'#'+slug(d.name)===location.hash);
+  const isAbout=location.hash==='#about',isTut=location.hash==='#tutorial';
+  if(win.open)win.close();
+  $('tutorial').hidden=!isTut;$('home').hidden=!!current||isAbout||isTut;$('about').hidden=!isAbout;
+  document.querySelector('.hero').hidden=!!current||isAbout||isTut;$('device').hidden=!current;
+  if(!current){window.scrollTo(0,0);return}
+  $('dname').textContent=current.name;$('dmodels').textContent=current.models;
+  $('dnote').textContent=current.note||'';$('dnote').hidden=!current.note;
+  $('kDl').textContent=current.download||'Check your device thread.';
+  $('kRc').textContent=current.recovery||'Check your device thread.';
+  const count=(l,w)=>(l||[]).length+' '+w+((l||[]).length===1?'':'s');
+  $('nRoms').textContent=count(current.roms,'ROM');
+  $('nTwrp').textContent=count(current.twrp,'file');
+  window.scrollTo(0,0);
+}
+function show(key,title){
+  $('winTitle').textContent=title+' · '+current.name;
+  const items=$('items');items.textContent='';
+  if(key==='roms'&&current.download){const k=el('p','warn keys','Download Mode: '+current.download);items.append(k)}
+  (current[key]||[]).forEach(r=>{
+    const c=el('article','rom'),a=el('a','',r.button||'Open');
+    a.href=r.link;a.target='_blank';a.rel='noopener';
+    c.append(el('span','tag '+(r.type||'ok'),r.tag),el('h4','',r.name),el('p','',r.note),a);
+    items.append(c);
+  });
+  if(!items.querySelector('.rom'))items.append(el('p','','Nothing here yet.'));
+  win.showModal();
+}
+$('bRoms').addEventListener('click',()=>show('roms','ROMs'));
+$('bTwrp').addEventListener('click',()=>show('twrp','TWRP'));
+$('bOdin').addEventListener('click',()=>$('odin').showModal());
+$('tOdin').addEventListener('click',()=>$('odin').showModal());
+addEventListener('hashchange',route);route();
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+setTimeout(()=>$('risk').showModal(),still?0:3300);
+</script>
+</body>
+</html>
