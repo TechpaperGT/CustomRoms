@@ -20,7 +20,6 @@ window.DEVICES = [
     note: "",
     roms: [
       { tag: "Not tested · P600 only", type: "test", name: "LineageOS 24 (Android 17)", note: "Android 17, not tested by me. Unofficial port by tillknuesting. No Google apps. Not for P601 or P605.", link: "https://www.getdroidtips.com/lineage-os-24-galaxy-note-10-1-2014/", button: "Info & download" },
-      { tag: "P600", type: "ok", name: "LineageOS 17.1 (Android 10)", note: "Unofficial build from XDA.", link: "https://forum.xda-developers.com/t/rom-unofficial-10-lineageos-17-1-for-samsung-galaxy-tab-s-sm-t700-sm-t705-sm-t800-sm-t800-sm-p600.4270947/", button: "XDA thread" },
       { tag: "P600 and P601", type: "ok", name: "/e/OS R (Android 11)", note: "Unofficial build without Google services.", link: "https://community.e.foundation/t/unofficial-build-samsung-galaxy-note-10-1-edition-2014-n1awifi-sm-p600-for-e-os-r/53416", button: "/e/ community thread" },
       { tag: "Older · P605 only", type: "old", name: "LineageOS 14.1 (Android 7.1)", note: "Unofficial build by davidmueller13.", link: "https://forum.xda-developers.com/t/rom-sm-p605-7-1-2-unofficial-lineageos-cyanogenmod-14-1-for-lt03lte-20-03-2021.3490761/", button: "XDA thread" },
     ],
